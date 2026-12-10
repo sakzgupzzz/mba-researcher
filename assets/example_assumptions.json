@@ -1,0 +1,19 @@
+{
+  "name": "Example recurring-revenue business",
+  "currency": "USD",
+  "years": 5,
+  "note": "Placeholder values for illustration only. Replace every value with a sourced input and put the evidence id or rationale in source.",
+  "assumptions": {
+    "starting_customers": {"label": "Starting customers", "unit": "count", "bear": 0, "base": 0, "bull": 0, "source": "Assumption: new business", "confidence": "High"},
+    "new_customers_y1": {"label": "New customers, year 1", "unit": "count", "bear": 20, "base": 40, "bull": 70, "source": "PLACEHOLDER", "confidence": "Low"},
+    "new_customer_growth": {"label": "Growth in new customers per year", "unit": "pct", "bear": 0.4, "base": 0.8, "bull": 1.2, "source": "PLACEHOLDER", "confidence": "Low"},
+    "annual_churn": {"label": "Annual customer churn", "unit": "pct", "bear": 0.25, "base": 0.15, "bull": 0.1, "source": "PLACEHOLDER", "confidence": "Low"},
+    "arpa": {"label": "Annual revenue per account, year 1", "unit": "currency", "bear": 4800, "base": 6000, "bull": 7200, "source": "PLACEHOLDER", "confidence": "Low"},
+    "arpa_growth": {"label": "ARPA growth per year", "unit": "pct", "bear": 0.0, "base": 0.05, "bull": 0.1, "source": "PLACEHOLDER", "confidence": "Low"},
+    "gross_margin": {"label": "Gross margin", "unit": "pct", "bear": 0.65, "base": 0.75, "bull": 0.8, "source": "PLACEHOLDER", "confidence": "Low"},
+    "cac": {"label": "Customer acquisition cost", "unit": "currency", "bear": 6000, "base": 4000, "bull": 3000, "source": "PLACEHOLDER", "confidence": "Low"},
+    "fixed_opex_y1": {"label": "Fixed operating costs, year 1", "unit": "currency", "bear": 300000, "base": 300000, "bull": 300000, "source": "PLACEHOLDER", "confidence": "Low"},
+    "opex_growth": {"label": "Fixed cost growth per year", "unit": "pct", "bear": 0.3, "base": 0.3, "bull": 0.35, "source": "PLACEHOLDER", "confidence": "Low"},
+    "starting_cash": {"label": "Starting cash", "unit": "currency", "bear": 500000, "base": 500000, "bull": 500000, "source": "PLACEHOLDER", "confidence": "Low"}
+  }
+}
