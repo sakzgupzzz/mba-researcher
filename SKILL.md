@@ -1,6 +1,6 @@
 ---
 name: mba-researcher
-description: Runs business discovery and strategy research the way a team of MBAs or a consulting pod would. Generates and ranks business ideas, sizes markets (TAM/SAM/SOM), maps competitors, pulls case studies and analogs, builds financial and unit-economics models, screens people for outreach (experts, customers, partners, investors), and writes answer-first memos. Use this whenever the user asks for market research, market sizing, opportunity or business discovery, a business case, go-to-market or entry strategy, competitive analysis, case studies or precedents, a revenue or unit-economics model, due diligence on a company or sector, who to talk to or reach out to about a business question, or says things like "act like McKinsey", "consulting analysis", "MBA research", or "is this a good business". Use it even when only one of these pieces is asked for.
+description: Business discovery and strategy research done the way a consulting pod would, using a swarm of parallel research agents. Maps a whole domain by researching every company in it (product, history, founders and team, funding, pricing, the bet each is making), explains how the industry works, and shows where the user's idea sits in that landscape. Also ranks business ideas, sizes markets (TAM/SAM/SOM), pulls case studies, builds unit-economics models, screens people for outreach, and writes answer-first memos. Use whenever the user asks to map a space or landscape, research the companies or players in a domain, understand how an industry works, see who else is doing something, compare an idea with what exists, or asks for market research, market sizing, a business case, entry strategy, competitive analysis, due diligence, who to talk to, or says "act like McKinsey", "MBA research", or "is this a good business". Use it even when only one piece is asked for.
 ---
 
 # MBA Researcher
@@ -29,6 +29,7 @@ Before researching, pin down four things. Infer what you can from the conversati
   - *Quick take*: one module, under 15 minutes of work, answer in chat.
   - *Standard*: two to four modules, a memo.
   - *Full engagement*: all relevant modules, memo plus model plus outreach list, saved as files.
+  - *Landscape sweep*: every company in a domain researched by its own agent, plus how the industry works and where the user's idea sits. This is the right mode whenever the user wants to understand a space, an industry, or how their idea compares with what exists. Follow `references/landscape-sweep.md` from start to finish.
 - **The bar.** What evidence would convince them, and what would make them walk away.
 
 If the user asked for one specific thing ("size the US market for X"), do that thing well. Do not inflate it into a full engagement. Offer adjacent modules in one line at the end.
@@ -55,7 +56,8 @@ Each module below has a playbook in `references/`. Read the playbook for a modul
 |---|---|---|
 | Ideation | The user wants ideas, options, or a ranked shortlist | `references/ideation.md` |
 | Market sizing | Any question of how big, how fast, who buys | `references/market-sizing.md` |
-| Competitive analysis | Who else is there, why they win or lose, where the gap is | `references/competitive-analysis.md` |
+| Landscape sweep | Understanding a whole domain: every player, how the industry works, where an idea fits | `references/landscape-sweep.md` |
+| Competitive analysis | A handful of known competitors: why they win or lose, where the gap is | `references/competitive-analysis.md` |
 | Case studies | Precedents, analogs, failures, what a comparable company did | `references/case-studies.md` |
 | Financial modeling | Unit economics, projections, scenarios, breakeven | `references/financial-modeling.md` |
 | Outreach screening | Who to talk to, how to rank them, what to ask | `references/outreach-screening.md` |
@@ -63,7 +65,7 @@ Each module below has a playbook in `references/`. Read the playbook for a modul
 Working rules across all modules:
 
 - **Search before asserting.** Anything about the current world (prices, market sizes, who leads a category, funding, regulation) gets looked up. Recall is a starting point for queries, never a source.
-- **Parallelize if you can.** If subagents are available and the user has agreed to use them, give each workstream to one with the relevant playbook, the issue-tree branch it owns, and the evidence standard. If not, run the modules in the order the tree prioritizes.
+- **Swarm by default.** When you can spawn subagents, every mode except a quick take runs on parallel agents. Invoking this skill at that depth is the go-ahead, so say in one line how many agents you are launching and for what, then launch them in the same turn. In a standard or full engagement, each workstream gets an agent. In a landscape sweep, each company gets one. A fresh agent knows nothing about this conversation: give it the question it owns, the paths to its playbook and `references/evidence-standards.md`, where to write its files, and a short reply format. You keep the hypothesis, the red team and the final synthesis, and you check what comes back before relying on it. With no way to spawn agents, run the same playbooks in sequence at a smaller scale and say so.
 - **Keep an evidence log.** As you go, record each claim, value, source URL, source date, and confidence. The deliverable is assembled from this log, which is what keeps the citations honest.
 - **Reuse neighboring skills.** If an idea-validation skill such as `idea-check` or `idea-deepen` is installed, hand prior-art and build-feasibility questions to it instead of redoing that work here.
 - **Time-box.** When a branch stops yielding new information after two or three distinct search angles, record the gap and move on. A named gap is useful; an endless search is not.
@@ -90,10 +92,13 @@ Write answer first. Templates and structure rules are in `references/deliverable
 5. **Next steps**, concrete and ordered, including who to talk to first.
 6. **Appendix**: issue tree, evidence log, model assumptions, gaps.
 
-Format follows depth. Quick takes are a chat reply. Standard and full engagements are a memo file plus any model and outreach list. If the working directory is a repo for this skill, save outputs under `engagements/<yyyy-mm-dd>-<slug>/` (`memo.md`, `model.xlsx`, `outreach.csv`, `evidence.csv`) so runs accumulate as a browsable library.
+Format follows depth. Quick takes are a chat reply. Standard and full engagements are a memo file plus any model and outreach list. A landscape sweep is a folder: `landscape.md`, one dossier per company, the comparison table and the industry notes.
+
+Save each run under `<root>/<yyyy-mm-dd>-<slug>/` so runs accumulate as a library the user can come back to. Root is wherever the user says, else `engagements/` when the working directory is this skill's own repo, else `~/mba-research/`. Do not write research into an unrelated project.
 
 ## Boundaries
 
 - This is research and analysis, not legal, tax, or investment advice. Flag where a licensed professional is needed (securities, regulated products, employment, IP).
-- Outreach screening uses public professional information only, and the skill never contacts anyone or sends anything without the user explicitly approving each message. Details in the outreach playbook.
+- Research on people (founders, executives, outreach candidates) uses public professional information only: careers, roles, talks, writing. Nothing about private lives. Agents do not sign in to any site or use the user's logged-in accounts unless the user asks for that specifically.
+- The skill never contacts anyone or sends anything without the user explicitly approving each message. Details in the outreach playbook.
 - Do not fabricate. No invented statistics, quotes, customers, or interview findings. If the data does not exist, the finding is "this data does not exist publicly", plus the cheapest way to get it.

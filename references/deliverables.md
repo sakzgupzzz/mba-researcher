@@ -77,6 +77,22 @@ engagements/<yyyy-mm-dd>-<slug>/
   evidence.csv    every sourced claim
 ```
 
+## File set for a landscape sweep
+
+```
+<root>/<yyyy-mm-dd>-<domain>/
+  brief.md               domain boundary and the user's idea
+  roster.csv             every company found, tiered
+  landscape.md           the synthesis, start here
+  companies.csv          one row per company, comparable fields
+  companies/<slug>.md    one dossier per company
+  industry/<topic>.md    how the industry works
+  verification.md        what was spot-checked and what changed
+  evidence.csv           every sourced claim
+```
+
+The `landscape.md` template is in `landscape-sweep.md`. In chat, give the short version and the section on the user's idea, then the folder path.
+
 If the host environment has a native document, spreadsheet, or slide format and the user prefers it, produce the same content there. If the user asks for a deck, keep one message per slide, with the slide title stating the conclusion.
 
 ## Final check before delivering

@@ -2,6 +2,8 @@
 
 Goal: understand who the customer can choose instead, why those options win or lose, and whether there is a real gap or just an unexamined one.
 
+This playbook covers a handful of competitors researched in one pass. When the user wants the whole domain mapped, or more than about eight companies profiled, use `landscape-sweep.md`, which gives each company its own agent and a full dossier.
+
 ## 1. Define the competitive set by the customer's job
 
 Competitors are whatever the buyer uses today to get the job done, including doing nothing. Cover four groups:
