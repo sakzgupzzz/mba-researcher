@@ -1,4 +1,13 @@
+# Research outputs hold real names and unreleased ideas. Never commit them.
 engagements/
+mba-research/
+evals/results/
+out/
+*.xlsx
+outreach.csv
+evidence.csv
+companies.csv
+roster.csv
 __pycache__/
 *.pyc
 .DS_Store

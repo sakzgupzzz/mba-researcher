@@ -22,7 +22,7 @@ For the five to eight that matter:
 | Field | Where to find it |
 |---|---|
 | What they sell, to whom | Website, pricing page, docs |
-| Price and model | Pricing page, review sites, sales decks that leak into search |
+| Price and model | Pricing page, review sites, public procurement records, what customers say publicly they pay. Not leaked decks or private price lists |
 | Scale | Filings, funding announcements, headcount trends, web traffic estimates, customer logos |
 | Funding and backers | Press releases, funding databases |
 | Go-to-market | Job postings (sales-led vs self-serve), partner pages, ad libraries |

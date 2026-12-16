@@ -28,6 +28,24 @@ Market = number of buyers in segment x adoption or fit rate x annual price per b
 
 Where possible add a third check: the summed revenue of the existing players in the space, from filings and credible estimates. If the leaders together make $300M, a claimed $20B market needs explaining.
 
+## SOM: what could actually be captured
+
+SOM is the number the decision usually depends on, and it is the one most often invented by taking a percentage of SAM. Build it from capacity instead, then check it against share.
+
+**Capacity build (primary).** What the go-to-market can physically reach and close in the period:
+
+```
+Sales-led:   reps x deals closed per rep per year x years, net of churn, x annual price
+Self-serve:  reachable audience per channel x visit-to-trial x trial-to-paid x annual price
+Channel:     partners signed x customers each partner brings per year x annual price
+```
+
+Source each rate from a comparable company's disclosed numbers where one exists. Otherwise label it an Assumption with its rationale. The number of reps, the budget and the channels come from the user's constraints in Step 1, not from what the market could absorb.
+
+**Share check (cross-check).** Express the capacity build as a share of SAM and compare it with what comparable entrants actually reached in their first three to five years, from the case studies or the competitor profiles. If the build implies a share no comparable entrant has reached, the build is wrong or the plan needs a reason it is different.
+
+State the SOM as a range for a named year, with the binding constraint named: sales capacity, channel reach, switching cycle of the buyer, or capital.
+
 ## Growth
 
 Give a growth rate only with a driver behind it: more buyers, higher penetration, higher price, or new use cases. Quote historical growth from real data when it exists. Treat forecast CAGR figures from paid report headlines as tier 3.
@@ -42,6 +60,9 @@ A table like this, with every input traced to the evidence log:
 | Fit rate | | Assumption: rationale | Low |
 | Annual price | | E04 | Medium |
 | **SAM** | | Computed | |
+| Reps, deals per rep, years (or channel funnel) | | Assumption or comparable: E07 | Low |
+| **SOM, year N** | | Computed | |
+| SOM as share of SAM vs comparables | | E09 | Medium |
 
 Then:
 

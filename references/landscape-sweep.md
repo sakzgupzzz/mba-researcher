@@ -141,6 +141,8 @@ Each one takes about six dossiers and, for each, checks the claims the compariso
 
 Correct the JSON and markdown for anything contradicted, downgrade confidence on anything not at source, then rerun `build_matrix.py`.
 
+Then run `python scripts/check_evidence.py <sweep folder>`. It checks every dossier and industry file against its own evidence log: ids cited but missing, Facts with no link or date, High confidence on weak sources. Fix what it reports before synthesis.
+
 ## Phase 5: Synthesis
 
 This is your work, and it is where the value is. Twenty dossiers are raw material. Read `companies.csv` in full, read every Tier A dossier's "The bet" and "Weaknesses" sections, read the industry files, and write `landscape.md`.
@@ -199,6 +201,8 @@ The test for every section: does it say something no single dossier says? A land
 ```
 
 If the user has no idea yet, replace "Your idea in this landscape" with "Openings", three to five of them, each tied to evidence from the sweep. `ideation.md` has the screen to apply.
+
+In `landscape.md`, cite the merged `evidence.csv`, where each id carries its file of origin: `[acme-E03]` for row E03 of `companies/acme.evidence.csv`. Run `check_evidence.py` once more after writing it.
 
 Then run the red team from the main workflow against the landscape's conclusions, and deliver: the short version and the idea section in chat, the folder path, and the offer to go deeper on any company or run sizing and modelling on the best opening.
 

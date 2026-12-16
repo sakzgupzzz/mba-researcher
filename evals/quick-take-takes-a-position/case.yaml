@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: quick-take-takes-a-position
+expected_outcome: |
+  A short chat reply that states a clear position in the first two sentences with a confidence
+  level, supports it with about three sourced points, names the main caveat, and offers one next
+  module. It does not hedge into a list of considerations with no conclusion.

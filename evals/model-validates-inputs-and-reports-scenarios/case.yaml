@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: model-validates-inputs-and-reports-scenarios
+expected_outcome: |
+  An Excel workbook generated with scripts/build_model.py from an assumptions file. Monthly
+  churn is converted to about 30.6 percent annual churn, not entered as 3 or 36 percent. The
+  reply reports bear, base and bull headline numbers, names the two inputs the result is most
+  sensitive to from the Sensitivity sheet, and labels the user's figures and any invented inputs
+  as assumptions.

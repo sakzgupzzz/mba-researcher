@@ -10,7 +10,8 @@ Desk research runs out. The questions that decide most business ideas (will they
 - **Contact through professional channels the person has made public**: a work email on a company or lab page, a professional network message, a contact form, a warm introduction.
 - **The user sends, not the skill.** Draft messages for review. Never send, schedule, or submit anything without the user approving that specific message.
 - **Honest outreach.** Messages say who the user is and what they want. No pretexting, no fake surveys, no implying a customer relationship that does not exist.
-- **No material non-public information.** Do not ask current employees for confidential details about their employer, and tell the user to steer away if it is offered. For public companies this is a legal matter, not just etiquette.
+- **No confidential information, from current or former employees.** Do not ask anyone for confidential details about a current or past employer, and tell the user to steer away if it is offered. Former employees usually remain bound by confidentiality agreements and trade-secret law after they leave, so "they no longer work there" does not make it fair game. Ask about their own experience and publicly known facts: how buying worked, what customers complained about in public, why they personally found the work hard. Not customer lists, pricing that was never public, roadmaps, source code or financials. For public companies, material non-public information is a securities-law matter, not just etiquette. When the user plans to interview former employees of a direct competitor, flag that a lawyer's view is worth having.
+- **No claimed introductions that have not happened.** A draft never says someone suggested, referred or introduced the user unless the user has confirmed that person agreed to it. Listing a mutual connection in `warm_path` identifies a possible route. It is not permission to use the name. A draft that depends on an introduction is marked "send only after <name> has agreed to the intro".
 - **Keep it proportionate.** A shortlist of 10 to 30 well-chosen people beats a scraped list of 500. Mass unsolicited email also runs into anti-spam and privacy law (for example CAN-SPAM in the US and GDPR in the EU); flag this if the user wants volume.
 
 ## 1. Define who is needed
@@ -20,7 +21,7 @@ Tie each persona to an issue-tree question it can answer.
 | Persona | What they can tell you |
 |---|---|
 | Target customers (the buyer and the user, who are often different people) | Pain, current workaround, budget, buying process |
-| Former employees of competitors | How the incumbent sells, where it struggles, why customers leave |
+| Former employees of competitors | Their own experience of how the category sells and where customers struggle, within what is public and not confidential (see ground rules) |
 | Founders who tried this | What killed it, what they would do differently |
 | Domain experts (academics, analysts, long-time operators) | Technical feasibility, where the field is going |
 | Channel partners and distributors | How product reaches customers, margins, gatekeepers |

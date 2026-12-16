@@ -29,12 +29,13 @@
 ## Key numbers
 | Metric | Value | Basis | Confidence |
 |---|---|---|---|
-| Serviceable market | | | |
-| Price / ARPA | | | |
-| Gross margin | | | |
-| LTV / CAC | | | |
-| Capital to breakeven | | | |
-| Time to breakeven | | | |
+| Serviceable market (SAM) | | | |
+| Obtainable market (SOM), year N | | | |
+| <Unit economics for this business type> | | | |
+| Capital to breakeven (bear / base / bull) | | | |
+| Time to breakeven (bear / base / bull) | | | |
+
+<Pick the unit-economics rows from the "Headline numbers" column in `financial-modeling.md`: ARPA, gross margin and LTV/CAC for recurring revenue; take rate and contribution margin per order for a marketplace; unit margin and working capital for hardware; cost and probability per stage for biotech. Do not report SaaS metrics for a business that is not one.>
 
 ## Landscape
 <Who else is here, the gap, why it exists.>
@@ -98,8 +99,9 @@ If the host environment has a native document, spreadsheet, or slide format and 
 ## Final check before delivering
 
 - Does the first paragraph answer the question that was asked?
-- Can every number be traced to a source or a labeled assumption?
+- Can every number be traced to a source or a labeled assumption? Run `python scripts/check_evidence.py <engagement folder>` and fix every problem it reports.
+- Was every source behind a key number opened, not just seen in a search snippet?
 - Has arithmetic been rerun in code or the spreadsheet?
-- Are the red-team counterarguments in the memo?
+- Are the red-team counterarguments in the memo, and does it say whether a fresh agent or a self-review produced them?
 - Are the gaps listed?
 - Would a skeptical reader find a claim stated more confidently than the evidence allows? Fix it.
