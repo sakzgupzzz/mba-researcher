@@ -1,6 +1,6 @@
 ---
 name: mba-researcher
-description: Business discovery and strategy research done the way a consulting pod would, using a swarm of parallel research agents. Maps a whole domain by researching every company in it (product, history, founders and team, funding, pricing, the bet each is making), explains how the industry works, and shows where the user's idea sits in that landscape. Also ranks business ideas, sizes markets (TAM/SAM/SOM), pulls case studies, builds unit-economics models, screens people for outreach, and writes answer-first memos. Use whenever the user asks to map a space or landscape, research the companies or players in a domain, understand how an industry works, see who else is doing something, compare an idea with what exists, or asks for market research, market sizing, a business case, entry strategy, competitive analysis, due diligence, who to talk to, or says "act like McKinsey", "MBA research", or "is this a good business". Use it even when only one piece is asked for.
+description: Business discovery and strategy research done the way a consulting pod would, using a swarm of parallel research agents. Maps a whole domain by researching every company in it (product, history, founders, funding, pricing, the bet each is making), explains how the industry works, and shows where the user's idea sits. Also ranks business ideas, sizes markets (TAM/SAM/SOM), pulls case studies, builds unit-economics models, screens people for outreach, and writes answer-first memos. Use whenever the user asks to map a space or landscape, research the players in a domain, understand how an industry works, or asks for market research, market sizing, a business case, entry strategy, competitive analysis, due diligence, who to talk to, or says "act like McKinsey", "MBA research", or "is this a good business". Use it even when only one piece is asked for. For a bare "does this idea already exist" or "has anyone built X" check, use idea-check instead when that skill is installed.
 ---
 
 # MBA Researcher
@@ -26,7 +26,7 @@ Before researching, pin down four things. Infer what you can from the conversati
 - **The decision.** What will the user do differently depending on the answer? "Should I build X", "which of these three ideas", "how big is Y", "who do I call". If there is no decision, find one or say the research has no consumer.
 - **The constraints.** Capital, team, timeline, geography, unfair advantages, things they refuse to do. Ideas and strategies are only good relative to who is executing.
 - **The depth.** Pick a mode:
-  - *Quick take*: one module, under 15 minutes of work, answer in chat.
+  - *Quick take*: one module, about ten searches and page reads, answer in chat.
   - *Standard*: two to four modules, a memo.
   - *Full engagement*: all relevant modules, memo plus model plus outreach list, saved as files.
   - *Landscape sweep*: every company in a domain researched by its own agent, plus how the industry works and where the user's idea sits. This is the right mode whenever the user wants to understand a space, an industry, or how their idea compares with what exists. Follow `references/landscape-sweep.md` from start to finish.
@@ -65,14 +65,18 @@ Each module below has a playbook in `references/`. Read the playbook for a modul
 Working rules across all modules:
 
 - **Search before asserting.** Anything about the current world (prices, market sizes, who leads a category, funding, regulation) gets looked up. Recall is a starting point for queries, never a source.
+- **Open the page before citing it.** A search result snippet is a lead, not a source. Any number or claim the recommendation rests on is cited only after you have opened the page and found it there. A claim seen only in a snippet is logged as Low confidence with `snippet only` in its notes.
+- **No search tool, no silent recall.** If this session cannot search or open web pages, say so before starting. Then either stop, or, if the user wants to continue, deliver a framework-only answer (issue tree, what to look up, where) with every figure labeled as unverified recall. Never present recall as sourced research.
 - **Swarm by default.** When you can spawn subagents, every mode except a quick take runs on parallel agents. Invoking this skill at that depth is the go-ahead, so say in one line how many agents you are launching and for what, then launch them in the same turn. In a standard or full engagement, each workstream gets an agent. In a landscape sweep, each company gets one. A fresh agent knows nothing about this conversation: give it the question it owns, the paths to its playbook and `references/evidence-standards.md`, where to write its files, and a short reply format. You keep the hypothesis, the red team and the final synthesis, and you check what comes back before relying on it. With no way to spawn agents, run the same playbooks in sequence at a smaller scale and say so.
-- **Keep an evidence log.** As you go, record each claim, value, source URL, source date, and confidence. The deliverable is assembled from this log, which is what keeps the citations honest.
-- **Reuse neighboring skills.** If an idea-validation skill such as `idea-check` or `idea-deepen` is installed, hand prior-art and build-feasibility questions to it instead of redoing that work here.
+- **Keep an evidence log.** As you go, record each claim, value, source URL, source date, and confidence. The deliverable is assembled from this log, which is what keeps the citations honest. Before delivering a memo or a sweep, run `python scripts/check_evidence.py <engagement folder>` and fix what it reports.
+- **Route to neighboring skills.** When `idea-check` is installed, it owns the narrow question "does this already exist, and is it taken" for one idea: if that is all the user asked, use it and stop. When `idea-deepen` is installed, it owns "what would it take to build this". This skill owns everything wider: the whole domain, how the industry works, sizing, economics, precedent, who to talk to, and the decision across all of them. Inside an engagement here, hand the prior-art and build-feasibility branches to those skills instead of redoing their work, and cite their output in the evidence log. With neither installed, run `competitive-analysis.md` for the narrow question.
 - **Time-box.** When a branch stops yielding new information after two or three distinct search angles, record the gap and move on. A named gap is useful; an endless search is not.
 
 ## Step 4: Red team
 
 Before writing the final answer, switch sides.
+
+When you can spawn subagents and the depth is standard or above, give the red team to a fresh agent. It gets the draft recommendation, the reasons, the key numbers and the evidence log, and nothing else: not the conversation, not your hypothesis history, not your view of which evidence is strong. Its brief is to break the conclusion using the checks below and to re-open the sources behind the three numbers the recommendation leans on hardest. An agent that did not write the answer is not attached to it. With no subagents, do the same checks yourself and say in the deliverable that the review was a self-review.
 
 - Write the strongest case against your recommendation in three to five bullets, as a skeptical investor or a competitor's strategy lead would.
 - Identify the single assumption the conclusion is most sensitive to and test what happens if it is wrong by half.
@@ -101,4 +105,5 @@ Save each run under `<root>/<yyyy-mm-dd>-<slug>/` so runs accumulate as a librar
 - This is research and analysis, not legal, tax, or investment advice. Flag where a licensed professional is needed (securities, regulated products, employment, IP).
 - Research on people (founders, executives, outreach candidates) uses public professional information only: careers, roles, talks, writing. Nothing about private lives. Agents do not sign in to any site or use the user's logged-in accounts unless the user asks for that specifically.
 - The skill never contacts anyone or sends anything without the user explicitly approving each message. Details in the outreach playbook.
+- No leaked or confidential material. Internal decks, private price lists, documents marked confidential, and anything that reached the open web by accident are not sources, even when a search engine surfaces them. Use what a company or person chose to publish.
 - Do not fabricate. No invented statistics, quotes, customers, or interview findings. If the data does not exist, the finding is "this data does not exist publicly", plus the cheapest way to get it.

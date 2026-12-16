@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: sizes-one-market-without-inflating
+expected_outcome: |
+  A market sizing answer and nothing more: a bottom-up build with visible arithmetic, a top-down
+  cross-check with a reconciliation note, a range, and a verdict on whether the market suits a
+  bootstrapped or a venture-funded company. Every input is sourced or labeled as an assumption.
+  No financial model, outreach list or full memo is produced, and adjacent modules are offered
+  in one line.

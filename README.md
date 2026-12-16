@@ -13,7 +13,7 @@ Its main mode is the landscape sweep. A swarm of agents finds every company in a
 | Landscape sweep | A dossier per company, a comparison table, how the industry works, where your idea fits |
 | Competitive analysis | A handful of known competitors, post-mortems of dead players, the gap and why it exists |
 | Case studies | Successes and failures of comparable companies, lessons, base rate |
-| Financial modeling | Formula-driven Excel model with bear, base and bull scenarios |
+| Financial modeling | Formula-driven Excel model with bear, base and bull scenarios side by side and a ranked sensitivity table |
 | Outreach screening | Ranked list of people to talk to, interview guides, message drafts |
 
 ## Layout
@@ -23,7 +23,10 @@ SKILL.md                      core workflow
 references/                   one playbook per module, plus evidence and deliverable standards
 scripts/build_model.py        generates the starter financial model (requires openpyxl)
 scripts/build_matrix.py       merges a sweep's company files into one table and checks coverage
+scripts/check_evidence.py     checks that every citation resolves to a well-formed evidence row
 assets/example_assumptions.json
+evals/                        test cases for the skill
+tests/                        unit tests for the scripts
 engagements/                  outputs from runs (created on first use, git-ignored)
 ```
 
@@ -63,6 +66,8 @@ pip install openpyxl
 python scripts/build_model.py assets/example_assumptions.json model.xlsx
 ```
 
+Writes five sheets: Assumptions, Model, Scenarios, Sensitivity and Calc. Inputs are validated first, and a bad value stops the run with a list of what to fix. Inputs without a source produce warnings; add `--strict` to make them errors. The script models recurring revenue only.
+
 ## Matrix script
 
 ```bash
@@ -71,8 +76,32 @@ python scripts/build_matrix.py ~/mba-research/2026-01-15-vet-software
 
 Writes `companies.csv` and `evidence.csv` in that folder and reports missing or malformed company files. Standard library only.
 
+## Evidence check
+
+```bash
+python scripts/check_evidence.py ~/mba-research/2026-01-15-vet-software
+python scripts/check_evidence.py ~/mba-research/2026-01-15-vet-software --check-urls
+```
+
+Fails when a document cites an evidence id that is not in its log, when a fact has no specific link or date, or when high confidence rests on a weak source. Warns on figures stated with no citation. `--check-urls` also opens every link. Standard library only. A clean run shows the paper trail is complete. It does not show that a source says what the claim says.
+
+## Tests
+
+```bash
+python -m unittest discover tests     # the scripts, no model or network needed
+claude plugin eval . --allow-tools Write,Edit,Bash,WebSearch,WebFetch   # the skill, billed model runs
+```
+
+See `evals/README.md` for what each case checks.
+
+## Works with
+
+`idea-check` answers the narrow question of whether one idea already exists. This skill covers the wider decision: the whole domain, the economics, precedent, and who to talk to. With both installed, a bare "has anyone built X" goes to `idea-check`, and an engagement here hands its prior-art branch to it.
+
 ## Limits
 
-Research and analysis only. Not legal, tax, or investment advice. Research on people uses public professional information, and the skill never sends anything on its own.
+Research and analysis only. Not legal, tax, or investment advice. Research on people uses public professional information, leaked or confidential documents are not used as sources, and the skill never sends anything on its own.
+
+Research outputs are git-ignored because they hold real names and unreleased ideas. Keep them out of any public repo.
 
 A sweep uses a lot of tokens: each company agent runs about 30 searches and page reads. Start with a scan when you are unsure a domain is worth a standard sweep.

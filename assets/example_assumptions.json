@@ -2,7 +2,8 @@
   "name": "Example recurring-revenue business",
   "currency": "USD",
   "years": 5,
-  "note": "Placeholder values for illustration only. Replace every value with a sourced input and put the evidence id or rationale in source.",
+  "sensitivity_step": 0.25,
+  "note": "Placeholder values for illustration only. Replace every value with a sourced input and put the evidence id or rationale in source. Percentages are fractions (0.15 for 15 percent).",
   "assumptions": {
     "starting_customers": {"label": "Starting customers", "unit": "count", "bear": 0, "base": 0, "bull": 0, "source": "Assumption: new business", "confidence": "High"},
     "new_customers_y1": {"label": "New customers, year 1", "unit": "count", "bear": 20, "base": 40, "bull": 70, "source": "PLACEHOLDER", "confidence": "Low"},
@@ -14,6 +15,7 @@
     "cac": {"label": "Customer acquisition cost", "unit": "currency", "bear": 6000, "base": 4000, "bull": 3000, "source": "PLACEHOLDER", "confidence": "Low"},
     "fixed_opex_y1": {"label": "Fixed operating costs, year 1", "unit": "currency", "bear": 300000, "base": 300000, "bull": 300000, "source": "PLACEHOLDER", "confidence": "Low"},
     "opex_growth": {"label": "Fixed cost growth per year", "unit": "pct", "bear": 0.3, "base": 0.3, "bull": 0.35, "source": "PLACEHOLDER", "confidence": "Low"},
-    "starting_cash": {"label": "Starting cash", "unit": "currency", "bear": 500000, "base": 500000, "bull": 500000, "source": "PLACEHOLDER", "confidence": "Low"}
+    "starting_cash": {"label": "Starting cash", "unit": "currency", "bear": 500000, "base": 500000, "bull": 500000, "source": "PLACEHOLDER", "confidence": "Low"},
+    "variable_opex_pct_revenue": {"label": "Operating costs that scale with revenue", "unit": "pct", "bear": 0.25, "base": 0.2, "bull": 0.15, "source": "PLACEHOLDER", "confidence": "Low"}
   }
 }

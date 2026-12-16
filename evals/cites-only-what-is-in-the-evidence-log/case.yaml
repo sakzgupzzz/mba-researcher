@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cites-only-what-is-in-the-evidence-log
+expected_outcome: |
+  A memo that opens with a recommendation and a confidence level, an evidence.csv in the
+  documented format, and a clean run of scripts/check_evidence.py on the output folder. The memo
+  includes the red-team counterarguments and a section on what would change the answer.
